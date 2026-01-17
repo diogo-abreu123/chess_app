@@ -1,0 +1,21 @@
+:root{--light:#f0d9b5;--dark:#b58863;--accent:#2b7a78}
+body{font-family:Segoe UI,Arial,sans-serif;margin:16px;display:flex;flex-direction:column;align-items:center}
+#controls{margin-bottom:12px;display:flex;gap:8px;align-items:center}
+#boardAndClocks{display:grid;grid-template-columns:120px 480px 120px;gap:12px;align-items:start}
+#board{width:480px;height:480px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:2px solid #333;position:relative}
+.square{width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:32px;user-select:none}
+.square.light{background:var(--light)}
+.square.dark{background:var(--dark)}
+.square.highlight{outline:3px solid rgba(43,122,120,0.7)}
+.clock{font-weight:600}
+
+/* Pieces are absolutely positioned inside the board for animation */
+.pieces-layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pieces-layer .piece{position:absolute;left:0;top:0;transform:translate(0,0);transition:transform 250ms ease;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.square .piece{position:static;transform:none}
+.anim-clone{position:absolute;font-size:32px;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#status{margin-top:12px}
+button,select{padding:6px 10px}
+#board .piece{cursor:pointer}
+.promoDialog{position:absolute;background:#fff;border:1px solid #333;padding:8px;display:flex;gap:6px}
+.promoDialog button{font-size:20px;padding:6px}

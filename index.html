@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Offline Chess</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="controls">
+    <label>Play as: 
+      <select id="sideSelect">
+        <option value="white">White</option>
+        <option value="black">Black</option>
+      </select>
+    </label>
+    <label>Difficulty: 
+      <select id="difficultySelect">
+        <option value="1">Easy</option>
+        <option value="3" selected>Medium</option>
+        <option value="5">Hard</option>
+      </select>
+    </label>
+    <label>Time (minutes):
+      <select id="timeSelect">
+        <option value="0">No clock</option>
+        <option value="1">1</option>
+        <option value="3">3</option>
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+      </select>
+    </label>
+    <button id="newGameBtn">New Game</button>
+    <button id="undoBtn">Undo</button>
+    <button id="resignBtn">Resign</button>
+  </div>
+
+  <div id="boardAndClocks">
+    <div id="whiteClock" class="clock">White: <span id="whiteClockVal">--:--</span></div>
+    <div id="board"></div>
+    <div id="blackClock" class="clock">Black: <span id="blackClockVal">--:--</span></div>
+  </div>
+
+  <div id="status">Status: Ready</div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
